@@ -1,0 +1,58 @@
+{
+  "manifest_version": "0.3",
+  "name": "storyflo",
+  "display_name": "storyflo — audio news & declassified files",
+  "version": "1.0.0",
+  "description": "Curated audio news, daily briefings, the FBI/CIA/NSA Declassified library, and market-linked signals — on demand, inside Claude.",
+  "long_description": "storyflo turns the news into narrated audio you can ask for by voice or text. This extension connects Claude to storyflo's MCP server so you can pull today's trending stories, get a spoken daily briefing, browse the Declassified library of narrated FBI/CIA/NSA/NASA/DOJ/AARO cases, and see which prediction-market and crypto signals a story is linked to — all without leaving the chat. The core tools are free and need no account or API key. A premium per-call vertical-briefing tool settles in USDC on Base via x402, but you never need it to get started.",
+  "author": {
+    "name": "storyflo",
+    "url": "https://www.storyflo.com"
+  },
+  "homepage": "https://www.storyflo.com/claude",
+  "documentation": "https://www.storyflo.com/claude",
+  "support": "https://www.storyflo.com",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "news",
+    "audio",
+    "podcast",
+    "briefing",
+    "declassified",
+    "FOIA",
+    "prediction-markets",
+    "crypto",
+    "tts"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "search_articles", "description": "Search storyflo's curated news catalogue." },
+    { "name": "get_article", "description": "Fetch a single article by id." },
+    { "name": "get_audio_url", "description": "Get the narrated audio URL for an article or case." },
+    { "name": "get_trending_topics", "description": "What's hot on storyflo right now." },
+    { "name": "digest", "description": "A spoken daily briefing across your topics." },
+    { "name": "get_market_linked_stories", "description": "Stories paired with Kalshi event contracts (informational, not advice)." },
+    { "name": "get_crypto_market_link", "description": "Crypto-relevant story linkout to storyflo's markets partner." },
+    { "name": "search_declassified", "description": "Search the narrated Declassified library (FBI/CIA/NSA/NASA/DOJ/AARO)." },
+    { "name": "get_declassified_case", "description": "Fetch a single declassified case." },
+    { "name": "digest_declassified", "description": "A spoken digest of the Declassified library." },
+    { "name": "list_podcasts", "description": "The full catalogue of storyflo audio shows + hosts." },
+    { "name": "get_personas", "description": "Pick a host voice." },
+    { "name": "get_vertical_landscape", "description": "One-shot vertical context to onboard a listener." },
+    { "name": "get_vertical_briefing", "description": "Premium vertical briefing — settles per call in USDC on Base via x402." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
